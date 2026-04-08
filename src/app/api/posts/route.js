@@ -42,8 +42,9 @@ export async function GET(req) {
   // Since posts are already ordered by postedAt desc, we only keep the first one we find per author.
   const seenAuthors = new Set();
   const latestPostsOnly = enriched.filter(p => {
-    if (seenAuthors.has(p.authorId)) return false;
-    seenAuthors.add(p.authorId);
+    const normName = (p.author?.name || p.authorId).toLowerCase();
+    if (seenAuthors.has(normName)) return false;
+    seenAuthors.add(normName);
     return true;
   });
 

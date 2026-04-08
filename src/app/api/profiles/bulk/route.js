@@ -29,12 +29,13 @@ export async function POST(request) {
       return !existingSet.has(norm);
     });
 
-    // Insert all new profiles efficiently in one query to avoid Prisma Vercel timeouts
-    if (newUrls.length > 0) {
-      await prisma.profile.createMany({
-        data: newUrls.map(url => ({ url })),
-        skipDuplicates: true
-      });
+    // Insert individually without transactions or createMany to ensure Turso/Vercel compatibility safely
+    for (const url of newUrls) {
+      try {
+        await prisma.profile.create({ data: { url } });
+      } catch (e) {
+        // softly ignore duplicates
+      }
     }
 
     const total = await prisma.profile.count();
