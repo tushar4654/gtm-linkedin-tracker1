@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import { PrismaLibSql } from '@prisma/adapter-libsql';
 
 // PrismaLibSql is a factory — takes a libsql config object, creates the client internally
-const DB_URL = 'file:///Users/tusharbatra/.gemini/antigravity/brain/4ddb0d32-be79-4b1e-af02-33d539f3630d/artifacts/linkedin scrapper/dev.db';
+const DB_URL = process.env.DATABASE_URL || 'file:./dev.db';
 
 const globalForPrisma = globalThis;
 
