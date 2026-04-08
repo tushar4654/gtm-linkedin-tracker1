@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 
 const AVATAR_CLASSES = ['', 'avatar-green', 'avatar-purple', 'avatar-orange', 'avatar-pink'];
@@ -133,7 +133,7 @@ function formatDuration(ms) {
   return m > 0 ? `${m}m ${sec}s` : `${sec}s`;
 }
 
-export default function Dashboard() {
+function Dashboard() {
   const sp = useSearchParams();
   const router = useRouter();
   const [posts, setPosts] = useState([]);
@@ -364,5 +364,13 @@ export default function Dashboard() {
         </div>
       )}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div style={{ padding: 100, textAlign: 'center' }}><div className="spinner" style={{ width: 32, height: 32, borderWidth: 3 }} /></div>}>
+      <Dashboard />
+    </Suspense>
   );
 }
