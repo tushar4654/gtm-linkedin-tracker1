@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  serverExternalPackages: [
+    'apify-client',
+    'proxy-agent',
+    '@libsql/client',
+    'libsql',
+    '@prisma/adapter-libsql',
+  ],
 };
 
 export default nextConfig;
