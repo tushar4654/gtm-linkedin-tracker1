@@ -42,3 +42,5 @@ export async function GET(req) {
 
   return NextResponse.json({ posts: result });
 }
+
+export const dynamic = 'force-dynamic';

@@ -18,3 +18,5 @@ export async function GET(req, { params }) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }
+
+export const dynamic = 'force-dynamic';

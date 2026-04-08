@@ -6,3 +6,5 @@ export async function DELETE(req, { params }) {
   await prisma.interest.delete({ where: { id } });
   return NextResponse.json({ ok: true });
 }
+
+export const dynamic = 'force-dynamic';
