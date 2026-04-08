@@ -29,17 +29,16 @@ export async function POST(request) {
       return !existingSet.has(norm);
     });
 
-    // Insert all new profiles in a transaction
+    // Insert all new profiles efficiently in one query to avoid Prisma Vercel timeouts
     if (newUrls.length > 0) {
-      await prisma.$transaction(
-        newUrls.map(url => prisma.profile.create({
-          data: { url },
-        }))
-      );
+      await prisma.profile.createMany({
+        data: newUrls.map(url => ({ url })),
+        skipDuplicates: true
+      });
     }
 
     const total = await prisma.profile.count();
-    console.log(`[bulk] Imported ${newUrls.length} new profiles (${urls.length - newUrls.length} skipped). Total: ${total}`);
+    console.log('[bulk] Imported ' + newUrls.length + ' new profiles. Total: ' + total);
 
     return NextResponse.json({
       inserted: newUrls.length,
