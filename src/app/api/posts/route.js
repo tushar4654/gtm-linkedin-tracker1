@@ -38,7 +38,16 @@ export async function GET(req) {
     return { ...p, matchedKeywords: matches, relevant: matches.length > 0 };
   });
 
-  const result = relevantOnly ? enriched.filter(p => p.relevant) : enriched;
+  // To satisfy 'only see the latest one per profile' logic, we deduplicate by authorId
+  // Since posts are already ordered by postedAt desc, we only keep the first one we find per author.
+  const seenAuthors = new Set();
+  const latestPostsOnly = enriched.filter(p => {
+    if (seenAuthors.has(p.authorId)) return false;
+    seenAuthors.add(p.authorId);
+    return true;
+  });
+
+  const result = relevantOnly ? latestPostsOnly.filter(p => p.relevant) : latestPostsOnly;
 
   return NextResponse.json({ posts: result });
 }
